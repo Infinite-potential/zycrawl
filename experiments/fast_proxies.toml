@@ -1,0 +1,23 @@
+# EXPERIMENT: ignore Crawl-delay and spread requests over several proxies.
+# Not for the submitted sample run. Fill in real proxy URLs (or ${ENV_VARS}).
+[crawl]
+ignore_crawl_delay = true
+min_delay = 0.0
+concurrency = 8
+max_429_retries = 8
+
+[escalation]
+# Start on the proxies so every request is spread across IPs.
+ladder = ["BROWSER_LIKE_HTTP:DATACENTER", "HEADLESS_BROWSER:DATACENTER",
+          "BROWSER_LIKE_HTTP:RESIDENTIAL", "HEADLESS_BROWSER:RESIDENTIAL"]
+
+[proxies.DATACENTER]
+urls = [
+  # "http://${DC_USER}:${DC_PASS}@dc1.example.com:8000",
+  # "http://${DC_USER}:${DC_PASS}@dc2.example.com:8000",
+]
+price_per_gb = 0.60
+
+[proxies.RESIDENTIAL]
+urls = []
+price_per_gb = 3.50

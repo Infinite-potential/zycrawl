@@ -1,0 +1,59 @@
+# ZyCrawler configuration. Every key is optional; defaults are in crawler/config.py.
+
+[crawl]
+user_agent = "ZyCrawler/1.0 (+https://github.com/your-name/zycrawl; polite crawler for an assignment)"
+robots_user_agent = "ZyCrawler"   # token matched against User-agent lines in robots.txt
+min_delay = 1.0          # seconds between requests to the host; robots Crawl-delay wins if larger
+max_delay = 60.0         # auto-throttle ceiling
+concurrency = 2          # forced to 1 when robots.txt sets a Crawl-delay
+timeout = 30.0
+max_retries = 3          # per rung, for 5xx and network errors (exponential backoff)
+max_429_retries = 5
+max_retry_after = 300.0  # longer Retry-After: park the URL and crawl other things meanwhile
+max_redirects = 10
+max_pages = 200000
+
+[discovery]
+use_sitemaps = true
+max_sitemaps = 1000
+
+[traps]
+max_url_length = 2000
+max_path_depth = 20
+max_query_params = 10
+trap_window = 8          # last N pages of a URL template checked for new content
+trap_same_ratio = 0.75   # if 75% look the same, the template is a trap
+calendar_years_window = 3
+
+[escalation]
+# Cheapest first. Rungs whose proxy type has no URLs below are skipped automatically.
+ladder = [
+  "HTTP:NONE",
+  "BROWSER_LIKE_HTTP:NONE",
+  "HEADLESS_BROWSER:NONE",
+  "BROWSER_LIKE_HTTP:DATACENTER",
+  "HEADLESS_BROWSER:DATACENTER",
+  "BROWSER_LIKE_HTTP:RESIDENTIAL",
+  "HEADLESS_BROWSER:RESIDENTIAL",
+  "BROWSER_LIKE_HTTP:MOBILE",
+  "HEADLESS_BROWSER:MOBILE",
+]
+probe_down_every = 50    # after 50 wins on a rung, try one request a rung cheaper
+host_escalate_after = 3  # 3 URL patterns needed rung k => new patterns start at k
+
+# Proxy URLs: http://user:pass@host:port. ${ENV_VAR} is expanded, so keep secrets out of git.
+# Prices are USD per GB, used for the cost estimate in report.json.
+[proxies.DATACENTER]
+urls = []                # e.g. ["http://${DC_USER}:${DC_PASS}@dc.example.com:8000"]
+price_per_gb = 0.60
+
+[proxies.RESIDENTIAL]
+urls = []
+price_per_gb = 3.50
+
+[proxies.MOBILE]
+urls = []
+price_per_gb = 8.00
+
+[blocks]
+extra_patterns = []      # extra regexes that mark a page as a block page

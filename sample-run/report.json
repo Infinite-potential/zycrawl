@@ -1,0 +1,127 @@
+{
+  "start_url": "https://web-scraping.dev/",
+  "mode": "full",
+  "finished": false,
+  "runs": 1,
+  "urls_found": 5155,
+  "pages_saved": 2899,
+  "duplicates": 0,
+  "blocked": 2,
+  "disallowed": 0,
+  "trap_skipped": 0,
+  "failed": 3,
+  "total_requests": 2972,
+  "total_bytes": 4886800,
+  "time_taken_s": 86182.62,
+  "requests_per_saved_page": 1.025,
+  "bytes_per_saved_page": 1686,
+  "overhead_requests_robots_and_sitemaps": 53,
+  "browser_sub_requests": 0,
+  "by_fetch_method": {
+    "BROWSER_LIKE_HTTP": {
+      "requests": 9,
+      "bytes": 9309
+    },
+    "HTTP": {
+      "requests": 2963,
+      "bytes": 4877491
+    }
+  },
+  "by_proxy_type": {
+    "NONE": {
+      "requests": 2972,
+      "bytes": 4886800,
+      "price_per_gb": 0.0,
+      "cost_usd": 0.0
+    }
+  },
+  "by_method_and_proxy": {
+    "BROWSER_LIKE_HTTP:NONE": {
+      "requests": 9,
+      "bytes": 9309
+    },
+    "HTTP:NONE": {
+      "requests": 2963,
+      "bytes": 4877491
+    }
+  },
+  "estimated_proxy_cost_usd": 0.0,
+  "robots": {
+    "crawl_delay": 2.0,
+    "rules": 1,
+    "sitemaps": [
+      "https://web-scraping.dev/sitemap.xml",
+      "https://web-scraping.dev/sitemap-index.xml"
+    ]
+  },
+  "escalation_memory": {
+    "rungs": [
+      "HTTP:NONE",
+      "BROWSER_LIKE_HTTP:NONE",
+      "HEADLESS_BROWSER:NONE"
+    ],
+    "host_floor": "HTTP:NONE",
+    "templates": {
+      "/": {
+        "rung": "HTTP:NONE",
+        "wins": 1
+      },
+      "/cart": {
+        "rung": "HTTP:NONE",
+        "wins": 1
+      },
+      "/file-download": {
+        "rung": "HTTP:NONE",
+        "wins": 1
+      },
+      "/login": {
+        "rung": "HTTP:NONE",
+        "wins": 1
+      },
+      "/product/{n}": {
+        "rung": "HTTP:NONE",
+        "wins": 28
+      },
+      "/products": {
+        "rung": "HTTP:NONE",
+        "wins": 1
+      },
+      "/reviews": {
+        "rung": "HTTP:NONE",
+        "wins": 1
+      },
+      "/robots.txt": {
+        "rung": "HTTP:NONE",
+        "wins": 1
+      },
+      "/sitemap-index.xml": {
+        "rung": "HTTP:NONE",
+        "wins": 1
+      },
+      "/sitemap-page/{n}/{n}": {
+        "rung": "HTTP:NONE",
+        "wins": 2864
+      },
+      "/sitemap.xml": {
+        "rung": "HTTP:NONE",
+        "wins": 1
+      },
+      "/testimonials": {
+        "rung": "HTTP:NONE",
+        "wins": 1
+      },
+      "/{slug}-{n}.xml": {
+        "rung": "HTTP:NONE",
+        "wins": 50
+      }
+    }
+  },
+  "trapped_templates": {},
+  "learned_duplicate_params": {},
+  "failure_reasons": {
+    "redirect_to_block_page;same_on_2_rungs": 1,
+    "block_page_url": 1,
+    "http_404": 1,
+    "DNSError": 2
+  }
+}

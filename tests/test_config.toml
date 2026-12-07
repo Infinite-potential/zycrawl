@@ -1,0 +1,11 @@
+# Fast settings for the local mock site (no delays, no browser).
+[crawl]
+min_delay = 0.0
+max_delay = 0.2
+concurrency = 4
+max_retries = 3
+backoff_base = 0.01
+timeout = 5.0
+
+[escalation]
+ladder = ["HTTP:NONE", "BROWSER_LIKE_HTTP:NONE"]

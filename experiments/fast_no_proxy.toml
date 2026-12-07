@@ -1,0 +1,6 @@
+# EXPERIMENT: ignore Crawl-delay from your own IP (no proxies). Not for submission.
+[crawl]
+ignore_crawl_delay = true
+min_delay = 0.0
+concurrency = 8
+max_429_retries = 8
